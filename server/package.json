@@ -1,0 +1,29 @@
+{
+  "name": "habit-tracker-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:push": "prisma db push",
+    "test": "cross-env DATABASE_URL=file:./test.db JWT_SECRET=test-secret prisma db push --skip-generate && cross-env DATABASE_URL=file:./test.db JWT_SECRET=test-secret vitest run"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "prisma": "6.19.3",
+    "supertest": "^7.1.0",
+    "vitest": "^4.0.0"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true
+  }
+}
