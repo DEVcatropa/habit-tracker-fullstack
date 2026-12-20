@@ -1,0 +1,80 @@
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --line: #262b36;
+  --text: #e8eaf0;
+  --muted: #8b93a7;
+  --accent: #5eead4;
+  --accent-ink: #062a26;
+  --danger: #f87171;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 80% -10%, #12302c 0%, var(--bg) 60%); }
+h1 { font-size: 1.25rem; margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); margin: 0.5rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+.logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 0.7rem 1.1rem; font-weight: 700; }
+.primary:disabled { opacity: 0.5; cursor: default; }
+.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.8rem; }
+input { width: 100%; background: #0f1218; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; }
+
+/* auth */
+.auth { display: grid; place-items: center; min-height: 100vh; padding: 1rem; }
+.auth-card { width: min(400px, 100%); padding: 2rem; }
+.auth-card form { display: grid; gap: 1rem; margin-top: 1rem; }
+.auth-card label { display: grid; gap: 0.35rem; font-size: 0.9rem; color: var(--muted); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: #0f1218; border-radius: 10px; padding: 4px; margin-top: 1.25rem; }
+.tabs button { background: transparent; border: 0; color: var(--muted); padding: 0.5rem; border-radius: 8px; }
+.tabs button.active { background: var(--card); color: var(--text); }
+
+/* dashboard */
+.dash { width: min(860px, 100%); margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; gap: 1rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.user { display: flex; align-items: center; gap: 0.75rem; }
+.summary { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 1.25rem; }
+.summary strong { font-size: 1.6rem; margin-right: 0.4rem; }
+.bar { flex: 1; height: 10px; background: #0f1218; border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
+.add { display: flex; gap: 0.6rem; padding: 0.75rem; }
+
+.habits { padding: 0.5rem 0; overflow-x: auto; }
+.row { display: grid; grid-template-columns: minmax(150px, 1fr) repeat(7, 44px) 64px; gap: 6px; align-items: center; padding: 0.45rem 1rem; min-width: 560px; }
+.row + .row { border-top: 1px solid var(--line); }
+.head { font-size: 0.75rem; color: var(--muted); }
+.day { display: grid; text-align: center; }
+.day small { font-size: 0.85rem; color: var(--text); }
+.day.today small { color: var(--accent); font-weight: 700; }
+.streak-h { text-align: center; }
+.name { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-weight: 600; }
+.icon { background: none; border: 0; color: var(--muted); font-size: 1.2rem; opacity: 0; }
+.row:hover .icon, .icon:focus-visible { opacity: 1; }
+.check { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #0f1218; color: var(--accent-ink); font-weight: 800; transition: transform 0.1s, background 0.15s; }
+.check:hover { border-color: var(--accent); }
+.check:active { transform: scale(0.92); }
+.check.done { background: var(--accent); border-color: var(--accent); }
+.streak { text-align: center; color: var(--muted); font-weight: 700; }
+.streak.on { color: #fbbf24; }
+.pad { padding: 1rem; margin: 0; }
+
+@media (hover: none) { .icon { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* phones: habit name on its own line, the week below it */
+@media (max-width: 600px) {
+  .row { grid-template-columns: repeat(7, 1fr) 48px; min-width: 0; padding: 0.6rem 0.75rem; }
+  .row .name { grid-column: 1 / -1; }
+  .head > span:first-child { display: none; }
+  .check { width: 100%; height: auto; aspect-ratio: 1; }
+  .streak-h { font-size: 0.7rem; }
+}
