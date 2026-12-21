@@ -1,5 +1,8 @@
 # Habit Tracker (full stack)
 
+[![CI](https://github.com/DEVcatropa/habit-tracker-fullstack/actions/workflows/ci.yml/badge.svg)](https://github.com/DEVcatropa/habit-tracker-fullstack/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/DEVcatropa/habit-tracker-fullstack/branch/main/graph/badge.svg)](https://codecov.io/gh/DEVcatropa/habit-tracker-fullstack)
+
 A small full-stack app to track daily habits: create an account, add habits, tick them off day by day and watch your streak grow.
 
 **React** front end · **Node.js / Express** REST API · **JWT** login · **SQLite** through **Prisma** · tests with **Vitest + Supertest**
@@ -65,6 +68,14 @@ npm test
 
 The tests use a separate SQLite file (`test.db`) and cover sign-up/login, validation, protected routes, the habit CRUD flow, that a user cannot touch another user's habits, and the streak logic.
 
+To print a coverage summary and generate an LCOV report:
+
+```bash
+npm run test:coverage
+```
+
+The report is written to `server/coverage/lcov.info` and uploaded by GitHub Actions. Coverage currently focuses on the API and streak logic.
+
 ## API
 
 All habit routes need `Authorization: Bearer <token>`.
@@ -88,6 +99,7 @@ Um app full stack pequeno para acompanhar hábitos diários: você cria uma cont
 - **Testes:** Vitest + Supertest
 
 Para rodar, siga a seção **Run it locally** acima (dois terminais: `server` e `client`).
+O badge de CI mostra o resultado dos testes e do build; o badge de cobertura aponta para o relatório do Codecov. Para gerar o relatório localmente, rode `cd server && npm run test:coverage`.
 
 ---
 
