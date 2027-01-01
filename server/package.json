@@ -7,7 +7,8 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "db:push": "prisma db push",
-    "test": "cross-env DATABASE_URL=file:./test.db JWT_SECRET=test-secret prisma db push --skip-generate && cross-env DATABASE_URL=file:./test.db JWT_SECRET=test-secret vitest run"
+    "test": "cross-env DATABASE_URL=file:./test.db JWT_SECRET=test-secret prisma db push --skip-generate && cross-env DATABASE_URL=file:./test.db JWT_SECRET=test-secret vitest run",
+    "test:coverage": "npm test -- --coverage.enabled --coverage.reporter=text-summary --coverage.reporter=lcov"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
@@ -16,6 +17,7 @@
     "jsonwebtoken": "^9.0.2"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "4.1.12",
     "cross-env": "^10.0.0",
     "prisma": "6.19.3",
     "supertest": "^7.1.0",
